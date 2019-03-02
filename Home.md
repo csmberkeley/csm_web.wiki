@@ -1,0 +1,1 @@
+This wiki will hopefully provide documentation so people understand the codebase and won't have to make a new one from scratch every year. It's very WIP for now.
