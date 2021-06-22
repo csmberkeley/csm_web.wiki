@@ -1,5 +1,3 @@
-# Windows Setup
-
 This guide will go through all the steps for setting up the CSM repository on Windows. Development on Windows is kind of sucky, but WSL makes it a lot easier, and is what we will be using here. Even so, this is a very lengthy process, and I've tried to make the instructions as clear and simple as possible.
 
 ## WSL Installation
