@@ -137,37 +137,6 @@ Now, `cd` into the project root. The rest of the guide will assume that you are 
 
   Note: you can deactivate the virtual environment later just by running `deactivate`.
 
-* Next, we need to edit the file at `./csm_web/csm_web/settings.py` (this is assuming you are currently within the project root `csm_web`; yes, this file will be three csm_web's deep).
-
-  You should see the following, from [line 104 to line 113](https://github.com/csmberkeley/csm_web/blob/03abbcf48081fb3b7aac8bd6adecd5302c8023cd/csm_web/csm_web/settings.py#L104):
-  ```py
-  if DEBUG:
-      DATABASES = {
-          'default': {
-              'ENGINE': 'psqlextra.backend',
-              'NAME': 'csm_web_dev',
-              'USER': 'postgres',
-              'HOST': 'localhost',
-              'PORT': '5432',
-          }
-      }
-  ```
-  Add a line below `'USER': 'postgres'` to supply the password you set earlier with `ALTER ROLE`:
-  ```py
-  if DEBUG:
-      DATABASES = {
-          'default': {
-              'ENGINE': 'psqlextra.backend',
-              'NAME': 'csm_web_dev',
-              'USER': 'postgres',
-              'PASSWORD': 'postgres',  # add this line with your postgres password
-              'HOST': 'localhost',
-              'PORT': '5432',
-          }
-      }
-  ```
-  Keep in mind that you should _not_ push this change when developing in the repo.
-
 * Run the setup script
   ```sh
   ./setup.sh
