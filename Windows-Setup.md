@@ -80,7 +80,7 @@ You will need to do some additional configuration with PostgreSQL before we begi
   ```sh
   ALTER USER postgres PASSWORD 'postgres';
   ```
-  You can choose any password you want, but we will be putting this password in plain-text later locally, so choose a simple password.
+  ~~You can choose any password you want, but we will be putting this password in plain-text later locally, so choose a simple password.~~ (This is no longer the case; see the last bullet below.)
 
 * Create a new CSM development database:
   ```sh
@@ -88,6 +88,28 @@ You will need to do some additional configuration with PostgreSQL before we begi
   ```
 
 * Quit the `psql` shell by typing `\q`.
+
+* We will now set up the permissions for the `postgres` user so that we can login without any password. Locate the `pg_hba.conf` file in your WSL instance. This is generally inconsistent, but for me it is at `/etc/postgresql/13/main/pg_hba.conf` (with the `13` replaced by your PostgreSQL version). Feel free to google for other possible locations if it is not there.
+
+  Now, edit the file so that the bottom entries are as follows. The only things that you should be changing are the items in the right-most column; most of them should be set to `trust`, while the bottom three should be `md5`. This allows access to all users of the database without a password (if you have multiple other PostgreSQL databases that you'd rather keep the password authentication to, feel free to make these more specific).
+  ```
+  # Database administrative login by Unix domain socket
+  local   all             postgres                                trust
+
+  # TYPE  DATABASE        USER            ADDRESS                 METHOD
+
+  # "local" is for Unix domain socket connections only
+  local   all             all                                     trust
+  # IPv4 local connections:
+  host    all             all             127.0.0.1/32            trust
+  # IPv6 local connections:
+  host    all             all             ::1/128                 trust
+  # Allow replication connections from localhost, by a user with the
+  # replication privilege.
+  local   replication     all                                     md5
+  host    replication     all             127.0.0.1/32            md5
+  host    replication     all             ::1/128                 md5
+  ```
 
 ## Clone the Repository
 
