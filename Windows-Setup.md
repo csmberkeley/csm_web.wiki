@@ -153,3 +153,17 @@ You may change the port (currently 8000) to whatever you wish.
 If you're working on the frontend, start the npm server with `npm run watch`, or use `npm run dev` to update manually.
 
 Remember that every time you close out of WSL and want to run the server again, you need to start the PostgreSQL server with `sudo service postgresql start`.
+
+## Potential issues
+
+* When running `./setup.sh`, If you get the error
+  ```
+  django.core.exceptions.ImproperlyConfigured: The SECRET_KEY setting must not be empty
+  ```
+  try running
+  ```sh
+  export SECRET_KEY='temp'
+  ```
+  and then run `./setup.sh` again. A fix has been made as of now, and should be reflected in the master branch when it is merged.
+
+* If `localhost:8000` does not work in your browser, try going to `127.0.0.1:8000` instead. (Not entirely sure why this error occurs; perhaps check `/etc/hosts` and make sure `127.0.0.1 localhost` is uncommented in the file.)
