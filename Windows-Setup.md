@@ -146,7 +146,7 @@ Now, `cd` into the project root. The rest of the guide will assume that you are 
 
 Start the Django server with the following:
 ```sh
-python3 csm_web/manage.py localhost:8000
+python3 csm_web/manage.py runserver localhost:8000
 ```
 You may change the port (currently 8000) to whatever you wish.
 
