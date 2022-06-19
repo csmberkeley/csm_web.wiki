@@ -167,3 +167,23 @@ Remember that every time you close out of WSL and want to run the server again, 
   and then run `./setup.sh` again. A fix has been made as of now, and should be reflected in the master branch when it is merged.
 
 * If `localhost:8000` does not work in your browser, try going to `127.0.0.1:8000` instead. (Not entirely sure why this error occurs; perhaps check `/etc/hosts` and make sure `127.0.0.1 localhost` is uncommented in the file.)
+
+* When running the server, if you get the rror
+  ```
+  django.db.utils.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: fe_sendauth: no password supplied
+  ```
+  there's a few things you can try to do.
+
+  * Firstly, make sure that you've restarted the PostgreSQL service after updating the `pg_hba.conf` file with `sudo service postgresql restart`. Also try completely shutting down WSL (in a Windows command prompt or Powershell, run `wsl --shutdown` and reopen your WSL terminal), and trying again after starting up the services again.
+
+  * If that does not work, then one workaround is to give Django the password to the `postgres` user anyways.
+
+    In commit [f93c29b](https://github.com/csmberkeley/csm_web/commit/f93c29bf3c1812498ba43d122345824564bb2cee), I've updated how the `setup.sh` script modifies your `venv/bin/activate` script to update the environment variables. If you have done your repository setup before pulling this commit, the easiest way to update is to remove your virtual environment (i.e. delete your `venv` folder and recreate it), and then run the `setup.sh` script again. If you've done the repository setup after this commit, you can continue on.
+
+    After doing that, go to your `.env` file in the repository root and add the line
+    ```
+    POSTGRES_PASSWORD=your_password_here
+    ```
+    with the password you specified when creating the `postgres` user earlier. This file will never be committed, nor shared with anybody when you use git, but it will still be in plaintext on your computer; keep this in mind if you've set your password already. I typically just set the password to be `postgres` (same as the username), since this is a development database local to your computer.
+
+    Once you've added this line, `deactivate` the virtual environment and then reactivate it by `source venv/bin/activate`. This should update your environment variables (you can check with `echo $POSTGRES_PASSWORD` to make sure the password is printed), and now the error should be resolved.
